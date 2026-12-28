@@ -1,0 +1,7 @@
+---
+// Shows a value from site.ts, or a clearly marked gap if it is still empty.
+interface Props { value: string; gap: string }
+const { value, gap } = Astro.props;
+---
+{value ? value : <mark>[{gap}]</mark>}
+<style>mark { background: #ffd9b5; color: inherit; padding: 0 0.25em; }</style>

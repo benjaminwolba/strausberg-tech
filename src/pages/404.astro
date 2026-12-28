@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base lang="en" title="Page not found | Strausberg.tech" description="This page does not exist." noindex translated={false}>
+  <div class="wrap">
+    <h1>This page doesn’t exist</h1>
+    <p>Try the <a href="/">home page</a> or the <a href="/manifest">manifest</a>.</p>
+    <p lang="de">Diese Seite gibt es nicht. Zur <a href="/de/">Startseite</a> oder zum <a href="/de/manifest">Manifest</a>.</p>
+  </div>
+</Base>
+<style>
+  .wrap { padding-block: 5rem 9rem; }
+  h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1.5rem; }
+  p + p { margin-top: 0.75rem; }
+</style>

@@ -1,0 +1,24 @@
+---
+import Base from './Base.astro';
+import type { Lang } from '../data/vision';
+import { missing } from '../data/site';
+interface Props { lang: Lang; title: string; description: string }
+const { lang, title, description } = Astro.props;
+if (import.meta.env.PROD && missing.length) {
+  console.warn(`[legal] ${Astro.url.pathname}: src/data/site.ts is missing ${missing.join(', ')}`);
+}
+---
+<Base lang={lang} title={`${title} | Strausberg.tech`} description={description} noindex>
+  <div class="wrap legal">
+    <h1>{title}</h1>
+    <slot />
+  </div>
+</Base>
+<style>
+  .legal { padding-block: 3rem 7rem; }
+  h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 2rem; }
+  .legal > :global(*) { max-width: 44rem; }
+  .legal > :global(h2) { font-size: 1.75rem; margin-top: 2.75rem; }
+  .legal > :global(p), .legal > :global(ul) { margin-top: 0.9rem; }
+  .legal > :global(ul) { padding-left: 1.25rem; }
+</style>
