@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import TownMap from './TownMap.astro';
+import { text, href, type Lang } from '../data/vision';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = text[lang];
+---
+<Base lang={lang} title={t.title} description={t.description}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>{t.headline}</h1>
+        <p>{t.lede}</p>
+        <a class="button" href={href(lang, '/manifest')}>{t.cta}</a>
+      </div>
+      <div class="hero-map"><TownMap lang={lang} /></div>
+    </div>
+  </section>
+
+  <section class="section wrap change">
+    <div>
+      <h2>{t.changeTitle}</h2>
+      <p class="intro">{t.changeIntro}</p>
+    </div>
+    <table>
+      <thead><tr><th><span class="sr">{t.measure}</span></th><th scope="col">{t.today}</th><th scope="col">2036</th></tr></thead>
+      <tbody>
+        {t.change.map((c) => <tr><th scope="row">{c.label}</th><td>{c.today}</td><td class="future">{c.future}</td></tr>)}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="moves section" id="moves">
+    <div class="wrap">
+      <h2>{t.movesTitle}</h2>
+      <p class="intro">{t.movesIntro}</p>
+      <ol>
+        {t.moves.map((m, i) => (
+          <li>
+            <h3><span aria-hidden="true">{i + 1}</span>{m.name}</h3>
+            <p>{m.what}</p>
+            <p class="first"><strong>{t.firstStep}</strong>{m.first}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section wrap" id="roadmap">
+    <h2>{t.roadmapTitle}</h2>
+    <p class="intro">{t.roadmapIntro}</p>
+    <ol class="line">
+      {t.phases.map((p) => (
+        <li>
+          <p class="years">{p.years}</p>
+          <h3>{p.name}</h3>
+          <p>{p.what}</p>
+          <p class="target">{p.target}</p>
+          {p.gate && <p class="gate"><strong>{t.gate}</strong>{p.gate}</p>}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="ground section">
+    <div class="wrap">
+      <h2>{t.groundTitle}</h2>
+      <dl>
+        {t.ground.map((g) => <div><dt>{g.fact}</dt><dd>{g.detail}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="close section">
+    <div class="wrap">
+      <h2>{t.closeTitle}</h2>
+      <p>{t.closeText}</p>
+      <a class="button light" href={href(lang, '/manifest')}>{t.cta}</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { background: var(--land); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
+  .hero-text { padding-block: 3rem 4rem; position: relative; z-index: 1; }
+  h1 { font-size: clamp(2.75rem, 5.6vw, 5.25rem); line-height: 0.98; }
+  .hero-text p { max-width: 33rem; margin-block: 1.75rem 2.25rem; font-size: 1.25rem; line-height: 1.5; }
+  .hero-map { margin-right: calc(var(--gutter) * -1); -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 90%, transparent); }
+
+  .change { display: grid; grid-template-columns: 2fr 3fr; gap: 2.5rem 4rem; align-items: start; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+  thead th { font-size: 1rem; color: var(--soft); padding-top: 0; }
+  tbody th { font-weight: 600; }
+  td { color: var(--soft); }
+  .future { font: 600 clamp(1.75rem, 3vw, 2.5rem)/1 var(--display); color: var(--pine); white-space: nowrap; padding-right: 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .moves { background: #fff; }
+  ol { list-style: none; padding: 0; }
+  .moves ol { margin-top: 3rem; }
+  .moves li { display: grid; grid-template-columns: 4fr 5fr 3fr; gap: 0.5rem 2.5rem; align-items: baseline; padding-block: 1.6rem; border-top: 1px solid var(--line); }
+  .moves h3 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); display: flex; gap: 1.1rem; }
+  .moves h3 span { color: var(--soft); min-width: 1ch; }
+  .first { font-size: 1rem; line-height: 1.45; }
+  .first strong, .gate strong { display: block; color: var(--soft); font-weight: 400; }
+
+  .line { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; }
+  .line li { position: relative; padding: 2.75rem 2.5rem 0 0; border-top: 8px solid var(--s5); display: flex; flex-direction: column; gap: 0.6rem; }
+  .line li::before { content: ''; position: absolute; top: -18px; left: 0; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 5px solid var(--pine); }
+  .line h3 { font-size: 2.25rem; }
+  .years, .target { font-weight: 600; }
+  .gate { padding-top: 1.5rem; font-size: 1rem; line-height: 1.45; }
+  .gate::before { content: ''; position: absolute; top: -15px; right: 1.75rem; width: 22px; height: 22px; background: var(--pine); transform: rotate(45deg); }
+
+  .ground { background: var(--land); }
+  dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem 4rem; margin-top: 3rem; }
+  dt { font: 600 1.75rem/1.1 var(--display); color: var(--pine); }
+  dd { margin-top: 0.5rem; max-width: 30rem; }
+
+  .close { background: var(--pine); color: #d5e3dc; }
+  .close h2 { color: #fff; }
+  .close p { max-width: 40rem; margin-block: 1.5rem 2rem; font-size: 1.25rem; line-height: 1.5; }
+  .light { background: #fff; color: var(--pine); }
+  .light:hover { background: var(--land); }
+
+  @media (max-width: 56rem) {
+    .hero-grid, .change { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 0; }
+    .hero-text { padding-block: 2rem 1rem; }
+    .hero-map { margin-inline: calc(var(--gutter) * -1); -webkit-mask: none; mask: none; }
+    .moves li { grid-template-columns: 1fr; }
+    .line { grid-template-columns: 1fr; margin-left: 10px; }
+    .line li { border-top: 0; border-left: 8px solid var(--s5); padding: 0 0 2.75rem 2rem; }
+    .line li:last-child { padding-bottom: 0; }
+    .line li::before { top: 0; left: -18px; }
+    .gate { position: relative; }
+    .gate::before { top: 1.75rem; right: auto; left: calc(-2rem - 15px); }
+  }
+  @media (max-width: 40rem) { dl { grid-template-columns: 1fr; } }
+</style>

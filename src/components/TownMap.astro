@@ -1,0 +1,50 @@
+---
+// Real outlines from OpenStreetMap (ODbL), projected to an 800-unit-wide plan.
+import map from '../data/map.json';
+import { text, type Lang } from '../data/vision';
+
+interface Props { lang: Lang }
+const t = text[Astro.props.lang];
+const s = map.stations as Record<string, number[]>;
+const labels: [string, number, number, 'start' | 'end'][] = [
+  ['Strausberg Nord', -20, 0, 'end'],
+  ['Hegermühle', 20, 8, 'start'],
+  ['Strausberg', 4, -24, 'start'],
+];
+---
+<svg viewBox={`0 0 ${map.width} ${map.height}`} role="img" aria-label={t.mapAlt}>
+  <path d={map.roads} class="road" />
+  <path d={map.water} class="water" />
+  <path d={map.airfield} class="field" />
+  <path d={map.rail} class="rail" />
+  <path d={map.s5} class="s5" />
+  <path d={map.runway} class="runway" />
+  {labels.map(([n, dx, dy, a]) => (
+    <g>
+      <circle cx={s[n][0]} cy={s[n][1]} r="8" class="stop" />
+      <text x={s[n][0] + dx} y={s[n][1] + dy} text-anchor={a}>{n}</text>
+    </g>
+  ))}
+  <g>
+    <circle cx={s['Strausberg Stadt'][0]} cy={s['Strausberg Stadt'][1]} r="8" class="stop" />
+    <text x={s['Strausberg Stadt'][0] + 20} y={s['Strausberg Stadt'][1] + 12}>Strausberg<tspan x={s['Strausberg Stadt'][0] + 20} dy="1.05em">Stadt</tspan></text>
+  </g>
+  <text x="385" y="235" class="lake" transform="rotate(-62 385 235)" text-anchor="middle">Straussee</text>
+  <text x="655" y="335" class="place" text-anchor="middle">{t.mapAirfield}</text>
+  <text x="655" y="364" class="place" text-anchor="middle">DeepTech HANGAR</text>
+</svg>
+<style>
+  svg { display: block; width: 100%; height: auto; }
+  path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .water { fill: var(--lake); }
+  .field { fill: #c5d8b6; }
+  .road { stroke: #fff; stroke-width: 3; }
+  .rail { stroke: #a9b8aa; stroke-width: 2.5; }
+  .s5 { stroke: var(--s5); stroke-width: 8; }
+  .runway { stroke: var(--pine); stroke-width: 9; stroke-linecap: butt; }
+  .stop { fill: #fff; stroke: var(--pine); stroke-width: 4; }
+  text { font: 600 25px var(--display); fill: var(--pine); paint-order: stroke; stroke: var(--land); stroke-width: 6px; stroke-linejoin: round; }
+  .lake { fill: #174f66; stroke: none; }
+  .place { stroke: none; }
+  @media (max-width: 36rem) { text { font-size: 32px; } }
+</style>

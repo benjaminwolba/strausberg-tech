@@ -1,0 +1,60 @@
+---
+import Base from './Base.astro';
+import { text, type Lang } from '../data/vision';
+const { frontmatter, headings } = Astro.props;
+const lang: Lang = frontmatter.lang;
+const t = text[lang];
+const toc = headings.filter((h: { depth: number }) => h.depth === 2 || h.depth === 3);
+---
+<Base lang={lang} title={`${frontmatter.title} | Strausberg.tech`} description={frontmatter.description}>
+  <div class="top">
+    <div class="wrap">
+      <h1>{frontmatter.title}</h1>
+      <p>{frontmatter.description}</p>
+      <p class="date">{t.nav.updated} {frontmatter.updated}</p>
+    </div>
+  </div>
+  <div class="wrap cols">
+    <nav aria-label={t.nav.contents}>
+      <ul>{toc.map((h: { depth: number; slug: string; text: string }) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+    </nav>
+    <article><slot /></article>
+  </div>
+</Base>
+<style>
+  .top { background: var(--land); padding-block: 3rem 4rem; }
+  h1 { font-size: clamp(2.75rem, 6.5vw, 5.5rem); }
+  .top p { max-width: 42rem; margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; }
+  .top .date { font-size: 1rem; color: var(--soft); }
+  .cols { display: grid; grid-template-columns: 15rem minmax(0, 48rem); gap: 5rem; padding-block: 4rem 7rem; }
+  .cols nav { position: sticky; top: 2rem; align-self: start; max-height: calc(100vh - 4rem); overflow-y: auto; font-size: 1rem; line-height: 1.35; }
+  .cols ul { list-style: none; padding: 0; }
+  nav a { display: block; padding-block: 0.3rem; text-decoration: none; color: var(--soft); }
+  nav a:hover { color: var(--ink); text-decoration: underline; }
+  .d2 a { font-weight: 600; color: var(--pine); }
+  .d2:not(:first-child) { margin-top: 1rem; }
+
+  article :global(> * + *) { margin-top: 1.25rem; }
+  article :global(> p:first-child) { font-size: 1.5rem; line-height: 1.4; color: var(--pine); }
+  article :global(h2) { margin-top: 6rem; padding-top: 1.5rem; border-top: 8px solid var(--s5); scroll-margin-top: 1.5rem; }
+  article :global(h3) { font-size: 2rem; margin-top: 3.25rem; scroll-margin-top: 1.5rem; }
+  article :global(h2 + h3) { margin-top: 2rem; }
+  article :global(ul), article :global(ol) { padding-left: 1.25rem; }
+  article :global(li + li) { margin-top: 0.5rem; }
+  article :global(li::marker) { color: var(--soft); }
+  article :global(.table-wrap) { overflow-x: auto; margin-block: 1.75rem; }
+  article :global(table) { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  article :global(th), article :global(td) { padding: 0.7rem 1.25rem 0.7rem 0; border-bottom: 1px solid var(--line); vertical-align: top; min-width: 6rem; }
+  article :global(th:last-child), article :global(td:last-child) { padding-right: 0; }
+  article :global(th) { font-weight: 600; color: var(--pine); border-bottom: 2px solid var(--pine); vertical-align: bottom; }
+  article :global(th:not([align]):not([style])) { text-align: left; }
+  article :global(td[align='right']), article :global(td[style*='right']) { white-space: nowrap; }
+  article :global(th:first-child), article :global(td:first-child) { min-width: 8.5rem; }
+  @media (max-width: 60rem) {
+    .cols { grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-top: 2.5rem; }
+    .cols nav { position: static; max-height: none; }
+    .cols nav .d3 { display: none; }
+    .cols nav li.d2 { margin-top: 0; }
+    article :global(h2) { margin-top: 4rem; }
+  }
+</style>
