@@ -4,7 +4,7 @@
 export type Lang = 'en' | 'de';
 
 const en = {
-  nav: { moves: 'Projects', roadmap: 'Roadmap', manifest: 'Manifest', main: 'Main', skip: 'Skip to content', contents: 'Contents', updated: 'Updated' },
+  nav: { moves: 'Projects', roadmap: 'Roadmap', manifest: 'Manifest', main: 'Main', skip: 'Skip to content', contents: 'Contents', updated: 'Updated', imprint: 'Legal notice', privacy: 'Privacy', contact: 'Contact' },
   mapCredit: 'Map data ©',
   mapAlt: 'Map of Strausberg: the Straussee lake, the airfield, and the S5 railway running north through town',
   mapAirfield: 'Airfield and',
@@ -50,12 +50,13 @@ const en = {
     { fact: 'A direct S-Bahn to Berlin', detail: 'The S5 runs every 20 minutes from Strausberg Nord.' },
     { fact: 'The Army', detail: 'German Army Command and a CBRN defence regiment are based here.' },
   ],
+  contactCta: 'Get in touch',
   closeTitle: 'We need a major funder by 2028',
   closeText: 'The city can help with land and permits, but it can’t afford the rest. That money would have to come from industry, the state, the federal government and a foundation. The manifest has the numbers.',
 };
 
 const de: typeof en = {
-  nav: { moves: 'Vorhaben', roadmap: 'Fahrplan', manifest: 'Manifest', main: 'Hauptnavigation', skip: 'Zum Inhalt springen', contents: 'Inhalt', updated: 'Stand:' },
+  nav: { moves: 'Vorhaben', roadmap: 'Fahrplan', manifest: 'Manifest', main: 'Hauptnavigation', skip: 'Zum Inhalt springen', contents: 'Inhalt', updated: 'Stand:', imprint: 'Impressum', privacy: 'Datenschutz', contact: 'Kontakt' },
   mapCredit: 'Kartendaten ©',
   mapAlt: 'Karte von Strausberg mit dem Straussee, dem Flugplatz und der S5, die nach Norden durch die Stadt führt',
   mapAirfield: 'Flugplatz und',
@@ -101,6 +102,7 @@ const de: typeof en = {
     { fact: 'Mit der S-Bahn direkt nach Berlin', detail: 'Die S5 fährt alle 20 Minuten ab Strausberg Nord.' },
     { fact: 'Das Heer', detail: 'Das Kommando Heer und ein ABC-Abwehrregiment sind hier stationiert.' },
   ],
+  contactCta: 'Kontakt aufnehmen',
   closeTitle: 'Bis 2028 brauchen wir einen großen Geldgeber',
   closeText: 'Die Stadt kann mit Land und Genehmigungen helfen, den Rest kann sie sich nicht leisten. Das Geld müsste von Industrie, Land, Bund und einer Stiftung kommen. Die Zahlen dazu stehen im Manifest.',
 };

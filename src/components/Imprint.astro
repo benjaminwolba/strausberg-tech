@@ -1,0 +1,37 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Field from './Field.astro';
+import { site } from '../data/site';
+import type { Lang } from '../data/vision';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const de = lang === 'de';
+---
+<Legal lang={lang} title={de ? 'Impressum' : 'Legal notice'} description={de ? 'Anbieterkennzeichnung von Strausberg.tech.' : 'Who is responsible for Strausberg.tech.'}>
+  <h2>{de ? 'Angaben gemäß § 5 DDG' : 'Information under § 5 DDG (German Digital Services Act)'}</h2>
+  <p>
+    <Field value={site.name} gap={de ? 'Name fehlt' : 'name missing'} /><br />
+    <Field value={site.street} gap={de ? 'Straße fehlt' : 'street missing'} /><br />
+    <Field value={site.city} gap={de ? 'PLZ und Ort fehlen' : 'postcode and town missing'} />
+  </p>
+  {site.representative && <p>{de ? 'Vertreten durch' : 'Represented by'}: {site.representative}</p>}
+
+  <h2>{de ? 'Kontakt' : 'Contact'}</h2>
+  <p>
+    {de ? 'E-Mail' : 'Email'}: {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Field value="" gap={de ? 'E-Mail fehlt' : 'email missing'} />}
+    {site.phone && <><br />{de ? 'Telefon' : 'Phone'}: {site.phone}</>}
+  </p>
+
+  {site.register && <><h2>{de ? 'Registereintrag' : 'Register entry'}</h2><p>{site.register}</p></>}
+  {site.vatId && <><h2>{de ? 'Umsatzsteuer-ID' : 'VAT ID'}</h2><p>{site.vatId}</p></>}
+
+  <h2>{de ? 'Verantwortlich für den Inhalt gemäß § 18 Abs. 2 MStV' : 'Responsible for content under § 18 (2) MStV'}</h2>
+  <p>
+    <Field value={site.editor} gap={de ? 'Name fehlt' : 'name missing'} />{de ? ', Anschrift wie oben' : ', address as above'}
+  </p>
+
+  <h2>{de ? 'Kartendaten' : 'Map data'}</h2>
+  <p>
+    {de ? 'Die Karte auf der Startseite beruht auf Daten der ' : 'The map on the home page is based on data from '}<a href="https://www.openstreetmap.org/copyright">{de ? 'OpenStreetMap-Mitwirkenden' : 'OpenStreetMap contributors'}</a>{de ? ', verfügbar unter der Open Database License.' : ', available under the Open Database License.'}
+  </p>
+</Legal>

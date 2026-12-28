@@ -4,9 +4,10 @@ import '@fontsource/barlow/600.css';
 import '@fontsource/barlow-condensed/600.css';
 import '../styles/global.css';
 import { text, href, type Lang } from '../data/vision';
+import { site } from '../data/site';
 
-interface Props { lang: Lang; title: string; description: string }
-const { lang, title, description } = Astro.props;
+interface Props { lang: Lang; title: string; description: string; noindex?: boolean; translated?: boolean }
+const { lang, title, description, noindex = false, translated = true } = Astro.props;
 const t = text[lang];
 const other: Lang = lang === 'en' ? 'de' : 'en';
 // Page path without language prefix or trailing slash: '/' or '/manifest'
@@ -21,13 +22,22 @@ const canonical = new URL(href(lang, page), Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {translated && <Fragment>
     <link rel="alternate" hreflang="en" href={new URL(href('en', page), Astro.site)} />
     <link rel="alternate" hreflang="de" href={new URL(href('de', page), Astro.site)} />
     <link rel="alternate" hreflang="x-default" href={new URL(page, Astro.site)} />
+    </Fragment>}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/share.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.mapAlt} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#dfe9d8" />
   </head>
@@ -40,14 +50,18 @@ const canonical = new URL(href(lang, page), Astro.site);
           <a class="wide" href={href(lang, '/#moves')}>{t.nav.moves}</a>
           <a class="wide" href={href(lang, '/#roadmap')}>{t.nav.roadmap}</a>
           <a href={href(lang, '/manifest')} aria-current={page === '/manifest' ? 'page' : undefined}>{t.nav.manifest}</a>
-          <a class="lang" href={href(other, page)} lang={other} hreflang={other}>{other === 'de' ? 'Deutsch' : 'English'}</a>
+          <a class="lang" href={translated ? href(other, page) : '/de/'} lang={other} hreflang={other}>{other === 'de' ? 'Deutsch' : 'English'}</a>
         </nav>
       </div>
     </header>
     <main id="main"><slot /></main>
     <footer>
       <div class="wrap foot">
-        <p>Strausberg.tech</p>
+        <ul>
+          {site.email && <li><a href={`mailto:${site.email}`}>{t.nav.contact}</a></li>}
+          <li><a href={href(lang, '/imprint')}>{t.nav.imprint}</a></li>
+          <li><a href={href(lang, '/privacy')}>{t.nav.privacy}</a></li>
+        </ul>
         <p>{t.mapCredit} <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
       </div>
     </footer>
@@ -63,5 +77,6 @@ const canonical = new URL(href(lang, page), Astro.site);
   .lang { font-weight: 400; }
   footer { background: var(--pine); color: #d5e3dc; font-size: 1rem; }
   .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 2rem; }
+  .foot ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; list-style: none; padding: 0; }
   @media (max-width: 36rem) { .wide { display: none; } }
 </style>
